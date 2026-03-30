@@ -1,0 +1,32 @@
+<select [(ngModel)]="selectedCategoryId">
+    @for(category of categories; track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+    }
+</select>
+
+@for(course of getFilteredCourses(); track course.id) {
+  <div class="course-card" [ngClass]="{
+    'full': course.seats === 0,
+    'limited': course.seats > 0 && course.seats <= 2,
+    'available': course.seats > 2
+  }">
+    <h2>{{ course.title }}</h2>
+    <p>{{ course.instructor }}</p>
+    <p>Price: {{ course.price | price:20 }}</p>
+
+    @if(course.seats === 0) {
+        <p class="full">Course Full</p>
+    } @else {
+        @if (course.seats <= 2) {
+            <p class="limited">Almost Full</p>
+        }
+        <p>Seats: {{ course.seats }}</p>
+    }
+
+    <img [src]="course.imageUrl" alt="{{ course.title }} image" class="course-image" width="350">
+
+    @if(course.seats > 0) {
+        <button appDisableAfterClick (click)="enrollInCourse(course)">Enroll Now</button>
+    }
+  </div>
+}
