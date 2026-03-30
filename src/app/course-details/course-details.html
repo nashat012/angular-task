@@ -1,0 +1,15 @@
+<section>
+  @if (course(); as currentCourse) {
+    <h1>{{ currentCourse.title }}</h1>
+    <p>Instructor: {{ currentCourse.instructor }}</p>
+    <p>Category: {{ currentCourse.category }}</p>
+    <p>Price: {{ currentCourse.price | price:20 }}</p>
+    <p>Seats: {{ currentCourse.seats }}</p>
+    <img [src]="currentCourse.imageUrl" [alt]="currentCourse.title + ' image'" width="350" />
+  } @else {
+    <h1>Course Not Found</h1>
+    <p>No course matches this ID.</p>
+  }
+
+  <a routerLink="/courses">Back to Courses</a>
+</section>
